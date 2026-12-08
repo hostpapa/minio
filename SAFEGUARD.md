@@ -16,7 +16,7 @@ A public fork of jelastic-jps/minio: the Jelastic JPS package HostPapa used to i
 MinIO object storage cluster on Virtuozzo Application Platform (the Jelastic successor).
 Nothing runs here; the Jelastic installer reads manifest.jps from a URL and executes it on
 the platform. The main manifest creates 1, 4, 8 or 16 cp nodes from the Docker image
-jelastic/minio:RELEASE.2022-03-22T02-05-10Z, generates an access key and a secret key with
+jelastic/minio:RELEASE.2024-08-29T01-40-52Z-almalinux-9, generates an access key and a secret key with
 ${fn.password} (the secret key is also the nodes' password, with skipNodeEmails on), and
 its onInstall runs, as root on every cp node, jem passwd set with both keys, jem service
 stop and rm -rf /${globals.exportPath}/.minio.sys, then build-cluster.js and
