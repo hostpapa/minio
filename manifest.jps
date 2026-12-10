@@ -2,8 +2,8 @@ type: install
 version: 1.5
 id: minio
 name: Minio Cluster
-homepage: https://github.com/jelastic-jps/minio
-baseUrl: https://raw.githubusercontent.com/jelastic-jps/minio/master
+homepage: https://github.com/hostpapa/minio
+baseUrl: https://raw.githubusercontent.com/hostpapa/minio/54af459ee9ed6c120e62befaea51c3ca51e8a83b
 logo: images/minio-logo-70x70.png
 
 categories: [ apps/file-manager ]
