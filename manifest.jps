@@ -41,7 +41,7 @@ nodes:
   count: ${settings.nodes}
   cloudlets: 16
   nodeGroup: cp
-  image: jelastic/minio:RELEASE.2022-03-22T02-05-10Z
+  image: jelastic/minio:RELEASE.2024-08-29T01-40-52Z-almalinux-9
   password: ${globals.secretKey}
   skipNodeEmails: true
   validation:
