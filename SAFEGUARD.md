@@ -23,16 +23,13 @@ stop and rm -rf /${globals.exportPath}/.minio.sys, then build-cluster.js and
 restartContainers [cp]. build-cluster.js collects the node addresses from GetEnvInfo and
 rewrites MINIO_VOLUMES in /etc/default/minio on each node with the http:// peer list, port
 443 and console port 8443. text/success.md is the install page and email and prints both
-keys. nfs-volume-based/ is the older single-node variant: minio/minio with no tag,
-MINIO_ACCESS_KEY and MINIO_SECRET_KEY as settings whose defaults are the AWS documentation
-example keys, and NFS volumes mounted by mount-volumes.js.
+keys. The older nfs-volume-based/ variant (untagged minio/minio, the AWS example keys as
+default credentials, upstream mount-volumes.js) was unused and was removed (DEVOPS-455).
 
-Where the code actually comes from: manifest.jps keeps the upstream baseUrl,
-https://raw.githubusercontent.com/jelastic-jps/minio/master, so the installer fetches
-build-cluster.js and text/success.md from jelastic-jps/minio, not from this fork; the
-copies here are only read if someone installs with a baseUrl pointing at this repository.
-The nfs manifest fetches mount-volumes.js from github.com/jelastic-jps/minio/raw/master as
-well. Any change upstream runs as root on the next install from this manifest.
+Where the code actually comes from: manifest.jps sets baseUrl to
+https://raw.githubusercontent.com/hostpapa/minio/<commit sha>, so the installer fetches
+build-cluster.js and text/success.md from this fork at that fixed commit (DEVOPS-454).
+Changing those files takes a new commit and a baseUrl update in a reviewed change.
 
 How a change reaches anything: there is no CI, no workflow, no release and no tag. master
 is unprotected (no ruleset, no branch protection) and eng-enablement is the only team,
@@ -41,8 +38,7 @@ if the installer is pointed at this fork. One open PR (#1, Update Minio Instance
 September 2024) adds scripts/build-cluster.js and scripts/deployHook.js. Last push was
 September 2024. The running cluster is operated outside this repository.
 
-Secrets: none. The credentials are generated at install time by the platform (main
-manifest) or typed in as settings (nfs manifest, with example defaults).
+Secrets: none. The credentials are generated at install time by the platform.
 
 The attacker this repo must hold against is whoever controls jelastic-jps/minio or
 raw.githubusercontent.com in its path, since the manifests execute scripts from there, and
@@ -56,9 +52,7 @@ something beyond the documented steps.
 
 - Every script, text and image the manifests reference is served from this repository:
   baseUrl and each script URL point at hostpapa/minio, never at jelastic-jps or another
-  host. Open gap: manifest.jps still carries the upstream baseUrl and
-  nfs-volume-based/manifest.jps loads mount-volumes.js from upstream; kept here so any
-  further external reference is flagged.
+  host, and baseUrl is pinned to a commit SHA, not a branch.
 - No credentials in the manifests. The access key and secret key come only from
   ${fn.password}; no literal, default or example key appears in any manifest or script,
   and the keys are shown only in the platform's success page and email.
